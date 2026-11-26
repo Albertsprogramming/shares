@@ -1093,5 +1093,44 @@
   setInterval(tick, 1800);
 })();
 </script>
+
+<!-- ===== GAME POPUP ===== -->
+<style>
+  .gp-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,10,8,.72)}
+  .gp-overlay.gp-hidden{display:none}
+  .gp-box{width:100%;max-width:420px;background:#152119;color:#ece7d9;border:1px solid rgba(200,187,140,.3);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);font-family:'Inter',sans-serif;animation:gp-in .35s ease both}
+  .gp-band{height:6px;background:#c89b3c}
+  .gp-body{padding:28px 28px 26px;text-align:center}
+  .gp-box h2{margin:0 0 10px;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600}
+  .gp-box p{margin:0 0 14px;line-height:1.5;color:#c9cfc4}
+  .gp-note{font-size:.82rem;color:#8b9a8f}
+  .gp-btn{margin-top:6px;padding:12px 44px;font-size:1rem;font-weight:700;cursor:pointer;color:#16211a;background:#e4bf63;border:0;border-radius:6px}
+  .gp-btn:hover{background:#c89b3c}
+  .gp-btn:focus-visible{outline:3px solid #ece7d9;outline-offset:2px}
+  @keyframes gp-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.gp-box{animation:none}}
+</style>
+<div class="gp-overlay" id="gpOverlay" role="dialog" aria-modal="true" aria-labelledby="gpTitle">
+  <div class="gp-box">
+    <div class="gp-band"></div>
+    <div class="gp-body">
+      <h2 id="gpTitle">GSE NOTICE</h2>
+      <p>Hello <span id="gpName">Trader</span>. Your latest purchase puts your account below the recent market value. Top up your balance so that your account isn't withheld.</p>
+      <p class="gp-note">Accont Notice should be attended to within 12 hours.</p>
+      <button class="gp-btn" id="gpOk">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var PLAYER_NAME = "Godson";   // change to the player's name
+  document.getElementById("gpName").textContent = PLAYER_NAME;
+  var o = document.getElementById("gpOverlay"), ok = document.getElementById("gpOk");
+  ok.focus();
+  function close(){ o.classList.add("gp-hidden"); }
+  ok.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
 </body>
 </html>
